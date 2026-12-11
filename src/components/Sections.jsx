@@ -353,7 +353,7 @@ function MobileReviews() {
   const [index, setIndex] = useState(0)
   const expanded = useRef(0) // pause while someone is reading an expanded review
   const reading = useRef(false)
-  useAutoAdvance(track, { interval: 4500, stopRef: reading })
+  useAutoAdvance(track, { interval: 3000, stopRef: reading })
   const onToggle = (open) => {
     expanded.current += open ? 1 : -1
     reading.current = expanded.current > 0
@@ -511,7 +511,7 @@ function VideoCard({ id, i, onPlay }) {
 export function Videos() {
   const track = useRef(null)
   const playing = useRef(false) // stop auto-scrolling once a video is playing
-  useAutoAdvance(track, { interval: 3500, stopRef: playing })
+  useAutoAdvance(track, { interval: 3000, stopRef: playing })
   return (
     <section id="review" className="section section-dark">
       <div className="container">
