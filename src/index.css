@@ -2504,6 +2504,9 @@ p {
   .footer-grid > :last-child {
     grid-column: 1 / -1;
   }
+  .footer-grid > :first-child p {
+    max-width: none;
+  }
   .footer-bottom {
     flex-direction: column;
     text-align: center;
@@ -2822,11 +2825,49 @@ p {
     min-height: 280px;
   }
 
+  .footer {
+    padding-top: 48px;
+    margin-top: 48px;
+  }
   .footer-grid {
-    grid-template-columns: minmax(0, 1fr);
+    gap: 28px 16px;
+    padding-bottom: 32px;
   }
   .footer-logo {
-    height: 66px;
+    height: 60px;
+  }
+  .footer-grid p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .footer h4 {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue-300);
+    margin-bottom: 12px;
+  }
+  .footer ul {
+    gap: 9px;
+    font-size: 14px;
+  }
+  .footer-contact {
+    gap: 10px !important;
+  }
+  .footer-contact li {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .footer-contact svg {
+    margin-top: 2px;
+  }
+  .footer-bottom {
+    font-size: 12.5px;
+    gap: 14px;
+    padding-top: 20px;
   }
   .footer-contact span,
   .footer-contact a {
