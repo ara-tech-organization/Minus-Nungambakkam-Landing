@@ -1,16 +1,17 @@
-# React + Vite
+# MINUS Slimming Clinic, Nungambakkam: Landing Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite landing page. Icons: lucide-react. Font: Public Sans.
 
-Currently, two official plugins are available:
+Live: https://ara-tech-organization.github.io/Minus-Nungambakkam-Landing/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Scripts
 
-## React Compiler
+- `npm run dev`: local dev server
+- `npm run build`: production build into `dist/`
+- `npm run deploy`: build and publish `dist/` to the `gh-pages` branch (GitHub Pages)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Content (contact details, treatments, FAQs, reviews, video IDs) lives in `src/data.js`.
+Images live in `public/images/`.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The booking form validates input and offers a "Continue on WhatsApp" hand-off. It is not yet
+wired to a backend: see the `TODO` in `src/components/Hero.jsx`.

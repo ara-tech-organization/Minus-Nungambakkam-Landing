@@ -1,0 +1,297 @@
+import { useEffect, useState } from 'react'
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  CircleCheck,
+  Menu,
+  Phone,
+  ShieldCheck,
+  Sparkles,
+  User,
+  Smartphone,
+  ListChecks,
+  ChevronDown,
+  X,
+} from 'lucide-react'
+import { CONTACT, FORM_SERVICES, HERO_SLIDES, NAV } from '../data'
+import { BrandIcon } from './ui'
+
+export function Header() {
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('home')
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Highlight the nav link for the section currently in view.
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    NAV.forEach(({ id }) => {
+      const el = document.getElementById(id)
+      if (el) io.observe(el)
+    })
+    return () => io.disconnect()
+  }, [])
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+  }, [open])
+
+  return (
+    <header className={`header ${scrolled ? 'is-scrolled' : ''} ${open ? 'menu-open' : ''}`}>
+      <div className="container header-row">
+        <a href="#home" className="logo" aria-label="MINUS Slimming Clinic home">
+          <img src="images/logo.png" alt="MINUS Slimming Clinic" />
+        </a>
+
+        <nav className="nav" aria-label="Main">
+          {NAV.map((n) => (
+            <a key={n.id} href={`#${n.id}`} className={active === n.id ? 'is-active' : ''}>
+              {n.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="header-actions">
+          <a href={CONTACT.phoneHref} className="header-phone">
+            <Phone size={16} />
+            <span>{CONTACT.phoneDisplay}</span>
+          </a>
+          <a href="#form" className="btn btn-light btn-sm">
+            Book Your Consultation
+          </a>
+          <button className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </div>
+
+      <div className="mobile-menu" onClick={() => setOpen(false)}>
+        <nav aria-label="Mobile">
+          {NAV.map((n, i) => (
+            <a key={n.id} href={`#${n.id}`} style={{ '--i': i }}>
+              {n.label}
+              <ArrowRight size={18} />
+            </a>
+          ))}
+        </nav>
+        <a href="#form" className="btn btn-light btn-block">
+          Book Your Consultation
+        </a>
+        <a href={CONTACT.phoneHref} className="mobile-phone">
+          <Phone size={16} /> {CONTACT.phoneDisplay}
+        </a>
+      </div>
+    </header>
+  )
+}
+
+function HeroSlider() {
+  const [i, setI] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const n = HERO_SLIDES.length
+
+  useEffect(() => {
+    if (paused) return
+    const t = setTimeout(() => setI((v) => (v + 1) % n), 5500)
+    return () => clearTimeout(t)
+  }, [i, paused, n])
+
+  return (
+    <div
+      className="hero-slider"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      aria-roledescription="carousel"
+    >
+      {HERO_SLIDES.map((src, idx) => (
+        <img
+          key={src}
+          src={src}
+          alt={idx === 0 ? "India's first next-gen AI slimming clinic" : ''}
+          className={`hero-slide ${idx === i ? 'is-active' : ''}`}
+          loading={idx === 0 ? 'eager' : 'lazy'}
+          fetchPriority={idx === 0 ? 'high' : undefined}
+        />
+      ))}
+
+      <div className="slider-ui">
+        <div className="slider-dots">
+          {HERO_SLIDES.map((_, idx) => (
+            <button
+              key={idx}
+              aria-label={`Show slide ${idx + 1}`}
+              className={`dot ${idx === i ? 'is-active' : ''} ${paused ? 'is-paused' : ''}`}
+              onClick={() => setI(idx)}
+            >
+              <span />
+            </button>
+          ))}
+        </div>
+        <div className="slider-arrows">
+          <button aria-label="Previous slide" onClick={() => setI((i - 1 + n) % n)}>
+            <ChevronLeft size={18} />
+          </button>
+          <button aria-label="Next slide" onClick={() => setI((i + 1) % n)}>
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function LeadForm() {
+  const [values, setValues] = useState({ name: '', mobile: '', service: '' })
+  const [errors, setErrors] = useState({})
+  const [sent, setSent] = useState(false)
+
+  const set = (k) => (e) => {
+    setValues({ ...values, [k]: e.target.value })
+    if (errors[k]) setErrors({ ...errors, [k]: undefined })
+  }
+
+  const submit = (e) => {
+    e.preventDefault()
+    const err = {}
+    if (!values.name.trim()) err.name = 'Please enter your first name'
+    const digits = values.mobile.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '')
+    if (!/^[6-9]\d{9}$/.test(digits)) err.mobile = 'Enter a valid 10-digit mobile number'
+    if (!values.service) err.service = 'Please choose a service'
+    setErrors(err)
+    if (Object.keys(err).length) return
+    // TODO: connect to your CRM / form endpoint here (the live site uses Fluent Forms).
+    setSent(true)
+  }
+
+  const waText = encodeURIComponent(
+    `Hi MINUS Nungambakkam, I'd like to book a consultation.\nName: ${values.name}\nMobile: ${values.mobile}\nService: ${values.service}`,
+  )
+
+  return (
+    <div className="form-card" id="form">
+      <div className="form-glow" aria-hidden />
+      {sent ? (
+        <div className="form-success">
+          <div className="success-icon">
+            <CircleCheck size={40} strokeWidth={1.6} />
+          </div>
+          <h3>Thank you, {values.name.split(' ')[0]}.</h3>
+          <p>
+            Your request for <strong>{values.service}</strong> has been received. Our team will call you shortly on{' '}
+            {values.mobile}.
+          </p>
+          <a className="btn btn-primary btn-block" href={`${CONTACT.whatsapp}?text=${waText}`} target="_blank" rel="noreferrer">
+            <BrandIcon name="whatsapp" /> Continue on WhatsApp
+          </a>
+          <button className="link-btn" onClick={() => (setSent(false), setValues({ name: '', mobile: '', service: '' }))}>
+            Submit another request
+          </button>
+        </div>
+      ) : (
+        <form onSubmit={submit} noValidate>
+          <span className="form-kicker">
+            <Sparkles size={14} /> Free consultation
+          </span>
+          <h2 className="form-title">Start Your Transformation</h2>
+          <p className="form-sub">Share your details and our slimming expert will get in touch.</p>
+
+          <label className={`field ${errors.name ? 'has-error' : ''}`}>
+            <span className="field-label">First Name</span>
+            <span className="field-box">
+              <User size={18} />
+              <input value={values.name} onChange={set('name')} placeholder="Your first name" autoComplete="given-name" />
+            </span>
+            {errors.name && <span className="field-error">{errors.name}</span>}
+          </label>
+
+          <label className={`field ${errors.mobile ? 'has-error' : ''}`}>
+            <span className="field-label">Mobile Number</span>
+            <span className="field-box">
+              <Smartphone size={18} />
+              <span className="prefix">+91</span>
+              <input
+                value={values.mobile}
+                onChange={set('mobile')}
+                placeholder="98765 43210"
+                inputMode="tel"
+                autoComplete="tel-national"
+                maxLength={14}
+              />
+            </span>
+            {errors.mobile && <span className="field-error">{errors.mobile}</span>}
+          </label>
+
+          <label className={`field ${errors.service ? 'has-error' : ''}`}>
+            <span className="field-label">Services</span>
+            <span className="field-box select">
+              <ListChecks size={18} />
+              <select value={values.service} onChange={set('service')}>
+                <option value="" disabled>
+                  Select a service
+                </option>
+                {FORM_SERVICES.map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
+              <ChevronDown size={18} className="select-caret" />
+            </span>
+            {errors.service && <span className="field-error">{errors.service}</span>}
+          </label>
+
+          <button type="submit" className="btn btn-primary btn-block btn-lg">
+            Submit <ArrowRight size={18} />
+          </button>
+          <p className="form-note">
+            <ShieldCheck size={14} /> Your details are safe with us. No spam.
+          </p>
+        </form>
+      )}
+    </div>
+  )
+}
+
+export function Hero() {
+  return (
+    <section id="home" className="hero">
+      <div className="hero-bg" aria-hidden>
+        <span className="orb orb-1" />
+        <span className="orb orb-2" />
+        <span className="grid-lines" />
+      </div>
+
+      <div className="container hero-grid">
+        <div className="hero-main">
+          <span className="eyebrow on-dark hero-in" style={{ '--d': '100ms' }}>
+            <span className="eyebrow-dot" />
+            Slimming Clinic in Nungambakkam, Chennai
+          </span>
+          <h1 className="hero-title hero-in" style={{ '--d': '200ms' }}>
+            Where Innovation <br />
+            Meets <span className="accent-text">Wellness</span>
+            <span className="red-dot">.</span>
+          </h1>
+          <p className="hero-text hero-in" style={{ '--d': '300ms' }}>
+            At MINUS, we redefine body transformation by combining cutting-edge technology with personalized care.
+          </p>
+          <div className="hero-slider-wrap hero-in" style={{ '--d': '400ms' }}>
+            <HeroSlider />
+          </div>
+        </div>
+
+        <div className="hero-side hero-in" style={{ '--d': '450ms' }}>
+          <LeadForm />
+        </div>
+      </div>
+    </section>
+  )
+}
