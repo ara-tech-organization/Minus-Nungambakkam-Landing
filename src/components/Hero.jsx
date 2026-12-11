@@ -48,6 +48,7 @@ export function Header() {
   }, [open])
 
   return (
+    <>
     <header className={`header ${scrolled ? 'is-scrolled' : ''} ${open ? 'menu-open' : ''}`}>
       <div className="container header-row">
         <a href={to('home')} className="logo" aria-label="MINUS Slimming Clinic home">
@@ -75,8 +76,14 @@ export function Header() {
           </button>
         </div>
       </div>
+    </header>
 
-      <div className="mobile-menu" onClick={() => setOpen(false)}>
+    {/* Kept outside <header>: its backdrop-filter would trap this fixed panel inside the header box */}
+    <div
+      className={`mobile-menu ${open ? 'is-open' : ''} ${scrolled ? 'is-scrolled' : ''}`}
+      aria-hidden={!open}
+      onClick={() => setOpen(false)}
+    >
         <nav aria-label="Mobile">
           {NAV.map((n, i) => (
             <a key={n.id} href={to(n.id)} style={{ '--i': i }}>
@@ -91,8 +98,8 @@ export function Header() {
         <a href={CONTACT.phoneHref} className="mobile-phone">
           <Phone size={16} /> {CONTACT.phoneDisplay}
         </a>
-      </div>
-    </header>
+    </div>
+    </>
   )
 }
 

@@ -2160,6 +2160,7 @@ p {
     gap: 16px;
     position: fixed;
     inset: var(--header-h) 0 0;
+    z-index: 99;
     padding: 24px max(20px, calc((100vw - 720px) / 2)) 40px;
     background: var(--ink);
     overflow-y: auto;
@@ -2168,10 +2169,10 @@ p {
     transform: translateY(-12px);
     transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0.4s;
   }
-  .is-scrolled .mobile-menu {
+  .mobile-menu.is-scrolled {
     top: 70px;
   }
-  .menu-open .mobile-menu {
+  .mobile-menu.is-open {
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -2194,7 +2195,7 @@ p {
     transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
     transition-delay: calc(var(--i) * 45ms);
   }
-  .menu-open .mobile-menu nav a {
+  .mobile-menu.is-open nav a {
     opacity: 1;
     transform: none;
   }
@@ -2310,7 +2311,7 @@ p {
   .is-scrolled .header-row {
     height: 64px;
   }
-  .is-scrolled .mobile-menu {
+  .mobile-menu.is-scrolled {
     top: 64px;
   }
   .header-actions .btn {
