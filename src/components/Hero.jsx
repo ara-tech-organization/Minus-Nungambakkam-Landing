@@ -14,6 +14,7 @@ import {
   ChevronDown,
   X,
 } from 'lucide-react'
+import { asset, to } from '../router'
 import { CONTACT, FORM_SERVICES, HERO_SLIDES, NAV } from '../data'
 import { BrandIcon } from './ui'
 
@@ -49,13 +50,13 @@ export function Header() {
   return (
     <header className={`header ${scrolled ? 'is-scrolled' : ''} ${open ? 'menu-open' : ''}`}>
       <div className="container header-row">
-        <a href="#home" className="logo" aria-label="MINUS Slimming Clinic home">
-          <img src="images/logo.png" alt="MINUS Slimming Clinic" />
+        <a href={to('home')} className="logo" aria-label="MINUS Slimming Clinic home">
+          <img src={asset('images/logo.png')} alt="MINUS Slimming Clinic" />
         </a>
 
         <nav className="nav" aria-label="Main">
           {NAV.map((n) => (
-            <a key={n.id} href={`#${n.id}`} className={active === n.id ? 'is-active' : ''}>
+            <a key={n.id} href={to(n.id)} className={active === n.id ? 'is-active' : ''}>
               {n.label}
             </a>
           ))}
@@ -66,7 +67,7 @@ export function Header() {
             <Phone size={16} />
             <span>{CONTACT.phoneDisplay}</span>
           </a>
-          <a href="#form" className="btn btn-light btn-sm">
+          <a href={to('form')} className="btn btn-light btn-sm">
             Book Your Consultation
           </a>
           <button className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
@@ -78,13 +79,13 @@ export function Header() {
       <div className="mobile-menu" onClick={() => setOpen(false)}>
         <nav aria-label="Mobile">
           {NAV.map((n, i) => (
-            <a key={n.id} href={`#${n.id}`} style={{ '--i': i }}>
+            <a key={n.id} href={to(n.id)} style={{ '--i': i }}>
               {n.label}
               <ArrowRight size={18} />
             </a>
           ))}
         </nav>
-        <a href="#form" className="btn btn-light btn-block">
+        <a href={to('form')} className="btn btn-light btn-block">
           Book Your Consultation
         </a>
         <a href={CONTACT.phoneHref} className="mobile-phone">

@@ -35,13 +35,14 @@ import {
   VALUES,
   VIDEOS,
 } from '../data'
+import { asset, to } from '../router'
 import { BrandIcon, Lightbox, Reveal, SectionHead } from './ui'
 
 const ICONS = { Award, HeartHandshake, SlidersHorizontal, Target, Snowflake, AudioWaveform, Flame, Activity, ScanFace }
 
 function BookButton({ variant = 'primary', className = '' }) {
   return (
-    <a href="#form" className={`btn btn-${variant} ${className}`}>
+    <a href={to('form')} className={`btn btn-${variant} ${className}`}>
       Book Your Consultation <ArrowRight size={18} />
     </a>
   )
@@ -295,7 +296,7 @@ export function Services() {
                   </span>
                   <h3>{t.title}</h3>
                   <p>{t.text}</p>
-                  <a href="#form" className="service-link">
+                  <a href={to('form')} className="service-link">
                     Book a session <ArrowUpRight size={16} />
                   </a>
                 </div>
@@ -319,6 +320,73 @@ function Stars() {
         <Star key={i} size={16} fill="currentColor" strokeWidth={0} />
       ))}
     </span>
+  )
+}
+
+/* Phone layout: swipeable review cards with dots */
+function MobileReviewCard({ t }) {
+  const [more, setMore] = useState(false)
+  return (
+    <article className="ts-card">
+      <div className="ts-top">
+        <Stars />
+        <Quote size={28} strokeWidth={1.4} className="ts-quote" />
+      </div>
+      <p className={`ts-text ${more ? '' : 'is-clamped'}`}>{t.text}</p>
+      <button className="link-btn" onClick={() => setMore(!more)}>
+        {more ? 'Show less' : 'Read more'}
+      </button>
+      <div className="ts-author">
+        <img src={t.img} alt="" loading="lazy" />
+        <div>
+          <strong>{t.name}</strong>
+          <span>Client Review</span>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function MobileReviews() {
+  const track = useRef(null)
+  const [index, setIndex] = useState(0)
+
+  const onScroll = () => {
+    const el = track.current
+    const card = el.firstElementChild
+    if (!card) return
+    const step = card.offsetWidth + 12
+    setIndex(Math.min(TESTIMONIALS.length - 1, Math.round(el.scrollLeft / step)))
+  }
+  const goTo = (i) => {
+    const el = track.current
+    const card = el.children[i]
+    if (card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft - 16, behavior: 'smooth' })
+  }
+
+  return (
+    <div className="ts-wrap">
+      <div className="ts-track" ref={track} onScroll={onScroll}>
+        {TESTIMONIALS.map((t) => (
+          <MobileReviewCard key={t.name} t={t} />
+        ))}
+      </div>
+      <div className="ts-nav">
+        <div className="ts-dots">
+          {TESTIMONIALS.map((t, i) => (
+            <button
+              key={t.name}
+              aria-label={`Show review by ${t.name}`}
+              className={i === index ? 'is-active' : ''}
+              onClick={() => goTo(i)}
+            />
+          ))}
+        </div>
+        <span className="ts-count">
+          {String(index + 1).padStart(2, '0')} / {String(TESTIMONIALS.length).padStart(2, '0')}
+        </span>
+      </div>
+    </div>
   )
 }
 
@@ -394,6 +462,10 @@ export function Testimonials() {
             ))}
           </div>
         </div>
+
+        <Reveal className="ts-reveal">
+          <MobileReviews />
+        </Reveal>
 
         <Reveal className="center">
           <BookButton />
@@ -511,7 +583,7 @@ export function Cta() {
             <span className="orb orb-1" />
             <span className="orb orb-2" />
           </div>
-          <img src="images/logo.png" alt="" className="cta-logo" />
+          <img src={asset('images/logo.png')} alt="" className="cta-logo" />
           <h2>
             Ready to slim down and feel amazing? <br />
             <span className="accent-text">Let’s start today.</span>
@@ -596,7 +668,7 @@ export function Footer() {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <img src="images/logo.png" alt="MINUS Slimming Clinic" className="footer-logo" />
+          <img src={asset('images/logo.png')} alt="MINUS Slimming Clinic" className="footer-logo" />
           <p>India’s first next-gen AI slimming clinic — personalised, non-invasive body transformation in Nungambakkam, Chennai.</p>
         </div>
         <div>
@@ -604,7 +676,7 @@ export function Footer() {
           <ul>
             {NAV.map((n) => (
               <li key={n.id}>
-                <a href={`#${n.id}`}>{n.label}</a>
+                <a href={to(n.id)}>{n.label}</a>
               </li>
             ))}
           </ul>
@@ -614,7 +686,7 @@ export function Footer() {
           <ul>
             {TREATMENTS.map((t) => (
               <li key={t.title}>
-                <a href="#services">{t.title}</a>
+                <a href={to('services')}>{t.title}</a>
               </li>
             ))}
           </ul>
@@ -662,7 +734,7 @@ export function FloatingActions() {
       <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer" className="fab fab-wa" aria-label="Chat on WhatsApp">
         <BrandIcon name="whatsapp" size={26} />
       </a>
-      <a href="#form" className="mobile-book">
+      <a href={to('form')} className="mobile-book">
         Book Your Consultation <ArrowRight size={18} />
       </a>
     </div>

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Header, Hero } from './components/Hero'
+import { installRouter } from './router'
 import {
   About,
   Contact,
@@ -34,6 +35,8 @@ function ScrollProgress() {
 }
 
 export default function App() {
+  useEffect(() => installRouter(), [])
+
   return (
     <>
       <ScrollProgress />

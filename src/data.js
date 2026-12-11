@@ -1,3 +1,5 @@
+import { asset } from './router'
+
 // All content is taken from minusslimmingclinicnungambakkam.com
 
 export const CONTACT = {
@@ -31,10 +33,10 @@ export const NAV = [
 ]
 
 export const HERO_SLIDES = [
-  'images/hero-1.jpg',
-  'images/hero-2.jpg',
-  'images/hero-3.jpg',
-  'images/hero-4.jpg',
+  asset('images/hero-1.jpg'),
+  asset('images/hero-2.jpg'),
+  asset('images/hero-3.jpg'),
+  asset('images/hero-4.jpg'),
 ]
 
 export const FORM_SERVICES = [
@@ -65,18 +67,18 @@ export const VALUES = [
 ]
 
 export const AMBIENCE = [
-  'images/ambience-1.jpg',
-  'images/ambience-2.jpg',
-  'images/ambience-3.jpg',
-  'images/ambience-4.jpg',
+  asset('images/ambience-1.jpg'),
+  asset('images/ambience-2.jpg'),
+  asset('images/ambience-3.jpg'),
+  asset('images/ambience-4.jpg'),
 ]
 
 export const TRANSFORMATIONS = [
-  'images/ba-1.jpg',
-  'images/ba-2.jpg',
-  'images/ba-3.jpg',
-  'images/ba-4.jpg',
-  'images/ba-5.jpg',
+  asset('images/ba-1.jpg'),
+  asset('images/ba-2.jpg'),
+  asset('images/ba-3.jpg'),
+  asset('images/ba-4.jpg'),
+  asset('images/ba-5.jpg'),
 ]
 
 export const TREATMENTS = [
@@ -84,37 +86,37 @@ export const TREATMENTS = [
     icon: 'Target',
     title: 'Liposuction',
     text: 'Targets stubborn fat for a sculpted shape.',
-    img: 'images/t-liposuction.jpg',
+    img: asset('images/t-liposuction.jpg'),
   },
   {
     icon: 'Snowflake',
     title: 'Coldplay Cryosphere 360°',
     text: '360° cooling to tone and tighten fat.',
-    img: 'images/t-cryosphere.jpg',
+    img: asset('images/t-cryosphere.jpg'),
   },
   {
     icon: 'AudioWaveform',
     title: 'AI Robotic Sonic Slim',
     text: 'Advanced ultrasound tech for deep fat breakdown.',
-    img: 'images/t-sonic-slim.jpg',
+    img: asset('images/t-sonic-slim.jpg'),
   },
   {
     icon: 'Flame',
     title: 'Therma Wrap',
     text: 'Heat-based therapy to boost inch loss naturally.',
-    img: 'images/t-therma-wrap.jpg',
+    img: asset('images/t-therma-wrap.jpg'),
   },
   {
     icon: 'Activity',
     title: 'V-Fit Contour',
     text: 'Firm, tone, and define your body curves.',
-    img: 'images/t-vfit.jpg',
+    img: asset('images/t-vfit.jpg'),
   },
   {
     icon: 'ScanFace',
     title: 'Double Chin Reduction',
     text: 'Gentle contouring to refine your jawline.',
-    img: 'images/t-double-chin.jpg',
+    img: asset('images/t-double-chin.jpg'),
   },
 ]
 
@@ -123,27 +125,27 @@ export const VIDEOS = ['2NdhZI-BVAA', '2Uw_ty23GoU', 'Q0SUI48l4nk', 'zO8i3bXsjG4
 export const TESTIMONIALS = [
   {
     name: 'Rubini Natarajan',
-    img: 'images/r-1.png',
+    img: asset('images/r-1.png'),
     text: 'I had a very positive experience at this slimming clinic. The staff were professional, friendly, and took the time to understand my health goals before recommending a personalized program. The consultants explained the process clearly and provided practical advice on diet and lifestyle changes. The clinic was clean, well-organized, and appointments were handled efficiently. Over the course of my treatment, I noticed steady progress and felt well-supported throughout the journey. I would recommend this clinic to anyone looking for professional guidance on weight management.',
   },
   {
     name: 'Kaviya Sona',
-    img: 'images/r-2.png',
+    img: asset('images/r-2.png'),
     text: 'The clinic had a calm and welcoming atmosphere that made me feel comfortable from the beginning. The consultation was detailed and tailored to my specific concerns rather than being general or rushed. The consultant was patient, took time to listen, and clearly explained all the available treatment options, including what results I can realistically expect. I was also shown detailed visuals and progress photos, which helped me understand the process better and set clear expectations. Overall, I felt well-informed, confident, and ready to begin my journey with Minus.',
   },
   {
     name: 'Satish Kumar',
-    img: 'images/r-3.png',
+    img: asset('images/r-3.png'),
     text: 'I honestly couldn’t be happier with my experience at Minus Clinic. After trying Cryo Sculpt, I saw a real and noticeable change in my midsection, and for the first time in a long while, I feel more confident and comfortable in my own body. Seeing my waistline look more sculpted and defined was incredibly motivating and rewarding.',
   },
   {
     name: 'Sangeetha Mani',
-    img: 'images/r-4.png',
+    img: asset('images/r-4.png'),
     text: 'Very happy with the service at Minus Slimming Clinic. The therapists were caring and knowledgeable, and the treatments were comfortable and effective. I could see gradual improvement within a short time. The atmosphere is pleasant and relaxing. Thank you to the whole team for the excellent care!',
   },
   {
     name: 'Rahul',
-    img: 'images/r-5.png',
+    img: asset('images/r-5.png'),
     text: 'Excellent experience at Minus Slimming Clinic. Professional staff, clean atmosphere, and very caring therapists. I felt comfortable from day one and could see good results with their treatment and guidance. Highly recommended for anyone looking for quality slimming and wellness care.',
   },
 ]

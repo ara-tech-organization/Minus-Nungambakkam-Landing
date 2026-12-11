@@ -10,6 +10,8 @@ Live: https://ara-tech-organization.github.io/Minus-Nungambakkam-Landing/
 - `npm run build`: production build into `dist/`
 - `npm run deploy`: build and publish `dist/` to the `gh-pages` branch (GitHub Pages)
 
+Sections have clean URLs (`/form`, `/about`, `/faqs`, ...). `scripts/postbuild.js` writes one HTML file per section so they load directly on GitHub Pages.
+
 Content (contact details, treatments, FAQs, reviews, video IDs) lives in `src/data.js`.
 Images live in `public/images/`.
 
