@@ -141,3 +141,4 @@ export function Lightbox({ images, index, onClose, onIndex }) {
     </div>
   )
 }
+

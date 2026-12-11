@@ -37,6 +37,7 @@ import {
 } from '../data'
 import { asset, to } from '../router'
 import { BrandIcon, Lightbox, Reveal, SectionHead } from './ui'
+import { useAutoAdvance } from '../hooks'
 
 const ICONS = { Award, HeartHandshake, SlidersHorizontal, Target, Snowflake, AudioWaveform, Flame, Activity, ScanFace }
 
@@ -324,7 +325,7 @@ function Stars() {
 }
 
 /* Phone layout: swipeable review cards with dots */
-function MobileReviewCard({ t }) {
+function MobileReviewCard({ t, onToggle }) {
   const [more, setMore] = useState(false)
   return (
     <article className="ts-card">
@@ -333,7 +334,7 @@ function MobileReviewCard({ t }) {
         <Quote size={28} strokeWidth={1.4} className="ts-quote" />
       </div>
       <p className={`ts-text ${more ? '' : 'is-clamped'}`}>{t.text}</p>
-      <button className="link-btn" onClick={() => setMore(!more)}>
+      <button className="link-btn" onClick={() => (setMore(!more), onToggle?.(!more))}>
         {more ? 'Show less' : 'Read more'}
       </button>
       <div className="ts-author">
@@ -350,6 +351,13 @@ function MobileReviewCard({ t }) {
 function MobileReviews() {
   const track = useRef(null)
   const [index, setIndex] = useState(0)
+  const expanded = useRef(0) // pause while someone is reading an expanded review
+  const reading = useRef(false)
+  useAutoAdvance(track, { interval: 4500, stopRef: reading })
+  const onToggle = (open) => {
+    expanded.current += open ? 1 : -1
+    reading.current = expanded.current > 0
+  }
 
   const onScroll = () => {
     const el = track.current
@@ -368,7 +376,7 @@ function MobileReviews() {
     <div className="ts-wrap">
       <div className="ts-track" ref={track} onScroll={onScroll}>
         {TESTIMONIALS.map((t) => (
-          <MobileReviewCard key={t.name} t={t} />
+          <MobileReviewCard key={t.name} t={t} onToggle={onToggle} />
         ))}
       </div>
       <div className="ts-nav">
@@ -476,7 +484,7 @@ export function Testimonials() {
 }
 
 /* ---------- Video reviews (YouTube Shorts) ---------- */
-function VideoCard({ id, i }) {
+function VideoCard({ id, i, onPlay }) {
   const [play, setPlay] = useState(false)
   return (
     <Reveal delay={i * 110} className="video-card">
@@ -488,7 +496,7 @@ function VideoCard({ id, i }) {
           allowFullScreen
         />
       ) : (
-        <button onClick={() => setPlay(true)} aria-label={`Play client video ${i + 1}`}>
+        <button onClick={() => (setPlay(true), onPlay?.())} aria-label={`Play client video ${i + 1}`}>
           <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" />
           <span className="video-play">
             <Play size={26} fill="currentColor" strokeWidth={0} />
@@ -501,6 +509,9 @@ function VideoCard({ id, i }) {
 }
 
 export function Videos() {
+  const track = useRef(null)
+  const playing = useRef(false) // stop auto-scrolling once a video is playing
+  useAutoAdvance(track, { interval: 3500, stopRef: playing })
   return (
     <section id="review" className="section section-dark">
       <div className="container">
@@ -510,9 +521,9 @@ export function Videos() {
           title="Hear It From Our Clients"
           text="Watch real MINUS clients share their slimming journey."
         />
-        <div className="video-grid">
+        <div className="video-grid" ref={track}>
           {VIDEOS.map((id, i) => (
-            <VideoCard key={id} id={id} i={i} />
+            <VideoCard key={id} id={id} i={i} onPlay={() => (playing.current = true)} />
           ))}
         </div>
         <Reveal className="center">
