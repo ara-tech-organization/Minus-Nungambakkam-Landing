@@ -11,12 +11,12 @@ import {
   User,
   Smartphone,
   ListChecks,
-  ChevronDown,
   X,
 } from 'lucide-react'
 import { asset, to } from '../router'
 import { CONTACT, FORM_SERVICES, HERO_SLIDES, NAV } from '../data'
 import { BrandIcon } from './ui'
+import { Dropdown } from './Dropdown'
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -239,22 +239,15 @@ function LeadForm() {
             {errors.mobile && <span className="field-error">{errors.mobile}</span>}
           </label>
 
-          <label className={`field ${errors.service ? 'has-error' : ''}`}>
-            <span className="field-label">Services</span>
-            <span className="field-box select">
-              <ListChecks size={18} />
-              <select value={values.service} onChange={set('service')}>
-                <option value="" disabled>
-                  Select a service
-                </option>
-                {FORM_SERVICES.map((s) => (
-                  <option key={s}>{s}</option>
-                ))}
-              </select>
-              <ChevronDown size={18} className="select-caret" />
-            </span>
-            {errors.service && <span className="field-error">{errors.service}</span>}
-          </label>
+          <Dropdown
+            label="Services"
+            icon={ListChecks}
+            options={FORM_SERVICES}
+            value={values.service}
+            onChange={(service) => set('service')({ target: { value: service } })}
+            placeholder="Select a service"
+            error={errors.service}
+          />
 
           <button type="submit" className="btn btn-primary btn-block btn-lg">
             Submit <ArrowRight size={18} />

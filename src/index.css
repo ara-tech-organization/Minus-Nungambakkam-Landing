@@ -387,12 +387,13 @@ p {
   background: var(--ink);
   color: var(--white);
   padding: calc(var(--header-h) + 48px) 0 90px;
-  overflow: hidden;
+  z-index: 1; /* open dropdown may overlap the ticker below */
 }
 
 .hero-bg {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -615,8 +616,7 @@ p {
 
 /* Form */
 .hero-side {
-  position: sticky;
-  top: calc(var(--header-h) + 16px);
+  position: relative;
 }
 
 .form-card {
@@ -626,11 +626,19 @@ p {
   background: var(--white);
   color: var(--ink);
   box-shadow: var(--shadow-lg);
-  overflow: hidden;
   scroll-margin-top: calc(var(--header-h) + 16px);
 }
 
 .form-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.form-glow::before {
+  content: '';
   position: absolute;
   inset: 0 0 auto;
   height: 5px;
@@ -719,8 +727,7 @@ p {
   color: #d93025;
 }
 
-.field-box input,
-.field-box select {
+.field-box input {
   flex: 1;
   min-width: 0;
   height: 100%;
@@ -736,21 +743,112 @@ p {
   color: #a5a7ad;
 }
 
-.field-box select {
-  appearance: none;
-  cursor: pointer;
-  padding-right: 24px;
+/* Custom dropdown */
+.dropdown {
+  position: relative;
 }
 
-.field-box select:invalid,
-.field-box select option[value=''] {
+.dropdown-trigger {
+  width: 100%;
+  text-align: left;
+  outline: 0;
+}
+
+.dropdown-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15.5px;
+  color: var(--ink);
+}
+
+.dropdown-value.is-placeholder {
   color: #a5a7ad;
 }
 
-.select-caret {
+.dropdown-caret {
+  flex: none;
+  transition: transform 0.35s var(--ease);
+}
+
+.dropdown.is-open .dropdown-caret {
+  transform: rotate(180deg);
+}
+
+.dropdown-list {
   position: absolute;
-  right: 16px;
-  pointer-events: none;
+  inset: calc(100% + 8px) 0 auto;
+  z-index: 20;
+  max-height: 304px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--line), 0 24px 48px -16px rgba(10, 10, 11, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: top;
+  transition: opacity 0.25s var(--ease), transform 0.3s var(--ease), visibility 0.25s;
+}
+
+.dropdown.is-up .dropdown-list {
+  inset: auto 0 calc(100% + 8px);
+  transform: translateY(8px) scale(0.98);
+  transform-origin: bottom;
+}
+
+.dropdown.is-open .dropdown-list {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.dropdown-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.dropdown-option svg {
+  flex: none;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.25s, transform 0.3s var(--ease);
+}
+
+.dropdown-option.is-active {
+  background: var(--blue-50);
+  color: var(--blue);
+}
+
+.dropdown-option[aria-selected='true'] {
+  background: var(--blue);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.dropdown-option.is-active[aria-selected='true'] {
+  background: var(--blue-600);
+}
+
+.dropdown-option[aria-selected='true'] svg {
+  opacity: 1;
+  transform: none;
 }
 
 .prefix {
@@ -2359,7 +2457,7 @@ p {
   }
   /* 16px stops iOS from zooming into inputs */
   .field-box input,
-  .field-box select {
+  .dropdown-value {
     font-size: 16px;
   }
 
