@@ -7,8 +7,10 @@ import {
   Award,
   ChevronLeft,
   ChevronRight,
+  CircleHelp,
+  Droplets,
   Expand,
-  Flame,
+  Gem,
   HeartHandshake,
   Mail,
   MapPin,
@@ -17,11 +19,15 @@ import {
   Play,
   Plus,
   Quote,
+  Radio,
+  Ruler,
   ScanFace,
   SlidersHorizontal,
   Snowflake,
+  Sparkles,
   Star,
-  Target,
+  ThermometerSnowflake,
+  Zap,
 } from 'lucide-react'
 import {
   AMBIENCE,
@@ -39,7 +45,22 @@ import { asset, to } from '../router'
 import { BrandIcon, Lightbox, Reveal, SectionHead } from './ui'
 import { useAutoAdvance } from '../hooks'
 
-const ICONS = { Award, HeartHandshake, SlidersHorizontal, Target, Snowflake, AudioWaveform, Flame, Activity, ScanFace }
+const ICONS = {
+  Award,
+  HeartHandshake,
+  SlidersHorizontal,
+  Droplets,
+  ScanFace,
+  Ruler,
+  Sparkles,
+  Activity,
+  Radio,
+  AudioWaveform,
+  Zap,
+  ThermometerSnowflake,
+  Snowflake,
+  Gem,
+}
 
 function BookButton({ variant = 'primary', className = '' }) {
   return (
@@ -82,7 +103,7 @@ export function About() {
           <div className="about-copy">
             <SectionHead
               align="left"
-              eyebrow="About MINUS"
+              eyebrow="MINUS Clinic Velachery"
               title={
                 <>
                   Welcome to MINUS Slimming Clinic <span className="muted">– Where Innovation Meets Wellness</span>
@@ -304,10 +325,17 @@ export function Services() {
               </Reveal>
             )
           })}
+          <Reveal delay={240} className="service-card service-cta">
+            <span className="service-cta-icon">
+              <CircleHelp size={26} strokeWidth={1.7} />
+            </span>
+            <h3>Not sure which treatment suits you?</h3>
+            <p>
+              Our Velachery team studies your body composition first, then recommends the right combination for you.
+            </p>
+            <BookButton variant="light" />
+          </Reveal>
         </div>
-        <Reveal className="center">
-          <BookButton />
-        </Reveal>
       </div>
     </section>
   )
@@ -621,7 +649,7 @@ export function Contact() {
   return (
     <section id="contact" className="section">
       <div className="container">
-        <SectionHead eyebrow="Contact Us" title="Visit MINUS in Nungambakkam" />
+        <SectionHead eyebrow="Contact Us" title="Visit MINUS in Velachery" />
         <div className="contact-grid">
           <div className="contact-cards">
             {cards.map(({ icon: Icon, ...c }, i) => (
@@ -680,7 +708,7 @@ export function Footer() {
       <div className="container footer-grid">
         <div>
           <img src={asset('images/logo.png')} alt="MINUS Slimming Clinic" className="footer-logo" />
-          <p>India’s first next-gen AI slimming clinic — personalised, non-invasive body transformation in Nungambakkam, Chennai.</p>
+          <p>India’s first next-gen AI slimming clinic — personalised, non-invasive body transformation in Velachery, Chennai.</p>
         </div>
         <div>
           <h4>Explore</h4>
@@ -718,7 +746,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} MINUS Slimming Clinic, Nungambakkam. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} MINUS Slimming Clinic, Velachery. All rights reserved.</span>
         <div className="socials small">
           <a href={SOCIAL.facebook} target="_blank" rel="noreferrer" aria-label="Facebook">
             <BrandIcon name="facebook" size={16} />

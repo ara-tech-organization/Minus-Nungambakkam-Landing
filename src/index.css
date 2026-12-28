@@ -1,5 +1,5 @@
 /* =========================================================
-   MINUS Slimming Clinic, Nungambakkam
+   MINUS Slimming Clinic, Velachery
    Theme from the live site: black / white, secondary #275784,
    grey text #7A7A7A, Public Sans; red dot from the logo.
    ========================================================= */
@@ -659,7 +659,7 @@ p {
 }
 
 .form-title {
-  margin-top: 10px;
+  margin-top: 0;
   font-size: 30px;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -3185,6 +3185,173 @@ p {
   }
   .ts-card {
     flex-basis: min(380px, 72%);
+  }
+}
+
+
+/* ---------- Form: honeypot, sending, error ---------- */
+.form-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.btn[disabled] {
+  cursor: progress;
+  opacity: 0.85;
+  transform: none;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.form-send-error {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fdecea;
+  color: #b3261e;
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.form-send-error a {
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: underline;
+}
+
+/* ---------- Treatments: 12th card is a booking prompt ---------- */
+.services-grid {
+  margin-bottom: 0;
+}
+
+.service-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 32px 28px;
+  color: var(--white);
+  background: var(--ink);
+  background-image: radial-gradient(circle at 100% 0%, rgba(39, 87, 132, 0.9), transparent 60%);
+  box-shadow: none;
+}
+
+.service-cta-icon {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  margin-bottom: auto;
+}
+
+.service-cta h3 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.service-cta p {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+}
+
+.service-cta .btn {
+  margin-top: 6px;
+}
+
+/* Phones: compact image-left list instead of 12 tall cards */
+@media (max-width: 767px) {
+  .services-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+    gap: 12px;
+    margin-bottom: 0;
+  }
+  .service-card {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr);
+    border-radius: 18px;
+  }
+  .service-media {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 124px;
+  }
+  .service-body {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .service-icon {
+    display: none;
+  }
+  .service-body h3 {
+    font-size: 16.5px;
+  }
+  .service-body p {
+    margin-top: 4px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .service-link {
+    margin-top: 8px;
+    font-size: 13.5px;
+  }
+  .service-index {
+    left: 10px;
+    bottom: 8px;
+    font-size: 11px;
+  }
+  .service-cta {
+    display: flex;
+    padding: 24px 20px;
+  }
+  .service-cta-icon {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 4px;
+  }
+  .service-cta h3 {
+    font-size: 19px;
+  }
+  .service-cta p {
+    font-size: 14.5px;
+  }
+  .service-cta .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 479px) {
+  .service-card {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+  .service-body {
+    padding: 12px 14px;
+  }
+  .service-body h3 {
+    font-size: 15.5px;
   }
 }
 

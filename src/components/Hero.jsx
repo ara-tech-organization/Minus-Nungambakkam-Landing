@@ -7,14 +7,14 @@ import {
   Menu,
   Phone,
   ShieldCheck,
-  Sparkles,
+  LoaderCircle,
   User,
   Smartphone,
   ListChecks,
   X,
 } from 'lucide-react'
 import { asset, to } from '../router'
-import { CONTACT, FORM_SERVICES, HERO_SLIDES, NAV } from '../data'
+import { CONTACT, ENQUIRY, FORM_SERVICES, HERO_SLIDES, NAV } from '../data'
 import { BrandIcon } from './ui'
 import { Dropdown } from './Dropdown'
 
@@ -162,27 +162,65 @@ function LeadForm() {
   const [values, setValues] = useState({ name: '', mobile: '', service: '' })
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState('')
+  const [trap, setTrap] = useState('') // honeypot: real visitors never fill this in
 
   const set = (k) => (e) => {
     setValues({ ...values, [k]: e.target.value })
     if (errors[k]) setErrors({ ...errors, [k]: undefined })
   }
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
+    if (sending) return
     const err = {}
     if (!values.name.trim()) err.name = 'Please enter your first name'
     const digits = values.mobile.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '')
     if (!/^[6-9]\d{9}$/.test(digits)) err.mobile = 'Enter a valid 10-digit mobile number'
     if (!values.service) err.service = 'Please choose a service'
     setErrors(err)
+    setSendError('')
     if (Object.keys(err).length) return
-    // TODO: connect to your CRM / form endpoint here (the live site uses Fluent Forms).
-    setSent(true)
+    if (trap) return setSent(true) // bot: pretend success, send nothing
+
+    setSending(true)
+    try {
+      // Same JSON fields the other MINUS Velachery pages send; email.php mails them to velachery@minusclinic.com.
+      const res = await fetch(ENQUIRY.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: '',
+          phone: `+91 ${digits}`,
+          message: `Service: ${values.service}`,
+          source: ENQUIRY.source,
+        }),
+      })
+      const text = await res.text()
+      if (!res.ok) throw new Error(String(res.status))
+      try {
+        const data = JSON.parse(text)
+        if (data && (data.success === false || data.status === 'error')) throw new Error('rejected')
+      } catch (parseErr) {
+        if (parseErr.message === 'rejected') throw parseErr
+      }
+      setSent(true)
+    } catch (error) {
+      console.error('Enquiry failed:', error)
+      setSendError(
+        error.message === '429'
+          ? 'Too many tries. Please wait a few minutes, or call us.'
+          : 'Sorry, we could not send your details. Please try again, or call us.',
+      )
+    } finally {
+      setSending(false)
+    }
   }
 
   const waText = encodeURIComponent(
-    `Hi MINUS Nungambakkam, I'd like to book a consultation.\nName: ${values.name}\nMobile: ${values.mobile}\nService: ${values.service}`,
+    `Hi MINUS Velachery, I'd like to book a consultation.\nName: ${values.name}\nMobile: ${values.mobile}\nService: ${values.service}`,
   )
 
   return (
@@ -201,15 +239,12 @@ function LeadForm() {
           <a className="btn btn-primary btn-block" href={`${CONTACT.whatsapp}?text=${waText}`} target="_blank" rel="noreferrer">
             <BrandIcon name="whatsapp" /> Continue on WhatsApp
           </a>
-          <button className="link-btn" onClick={() => (setSent(false), setValues({ name: '', mobile: '', service: '' }))}>
+          <button className="link-btn" onClick={() => (setSent(false), setTrap(''), setValues({ name: '', mobile: '', service: '' }))}>
             Submit another request
           </button>
         </div>
       ) : (
         <form onSubmit={submit} noValidate>
-          <span className="form-kicker">
-            <Sparkles size={14} /> Free consultation
-          </span>
           <h2 className="form-title">Start Your Transformation</h2>
           <p className="form-sub">Share your details and our slimming expert will get in touch.</p>
 
@@ -249,9 +284,33 @@ function LeadForm() {
             error={errors.service}
           />
 
-          <button type="submit" className="btn btn-primary btn-block btn-lg">
-            Submit <ArrowRight size={18} />
+          <input
+            className="form-trap"
+            name="company"
+            value={trap}
+            onChange={(e) => setTrap(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+
+          <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={sending} aria-busy={sending}>
+            {sending ? (
+              <>
+                <LoaderCircle size={18} className="spin" /> Sending...
+              </>
+            ) : (
+              <>
+                Submit <ArrowRight size={18} />
+              </>
+            )}
           </button>
+          {sendError && (
+            <p className="form-send-error" role="alert">
+              {sendError}{' '}
+              <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>
+            </p>
+          )}
           <p className="form-note">
             <ShieldCheck size={14} /> Your details are safe with us. No spam.
           </p>
@@ -274,7 +333,7 @@ export function Hero() {
         <div className="hero-main">
           <span className="eyebrow on-dark hero-in" style={{ '--d': '100ms' }}>
             <span className="eyebrow-dot" />
-            Slimming Clinic in Nungambakkam, Chennai
+            Slimming Clinic in Velachery, Chennai
           </span>
           <h1 className="hero-title hero-in" style={{ '--d': '200ms' }}>
             Where Innovation <br />

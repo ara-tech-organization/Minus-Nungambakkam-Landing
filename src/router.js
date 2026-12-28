@@ -26,10 +26,7 @@ export function sectionFromPath(pathname = window.location.pathname) {
 }
 
 export function scrollToSection(id, behavior = 'smooth') {
-  // On desktop the booking form sits inside the hero, so show the whole hero instead of
-  // scrolling the headline under the header.
-  const formInHero = id === 'form' && window.matchMedia('(min-width: 1024px)').matches
-  if (id === 'home' || formInHero) return window.scrollTo({ top: 0, behavior })
+  if (id === 'home') return window.scrollTo({ top: 0, behavior })
   const el = document.getElementById(id)
   if (el) el.scrollIntoView({ behavior, block: 'start' })
 }

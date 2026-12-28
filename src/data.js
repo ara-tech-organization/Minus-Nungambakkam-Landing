@@ -1,25 +1,32 @@
 import { asset } from './router'
 
-// All content is taken from minusslimmingclinicnungambakkam.com
+// MINUS Slimming Clinic, Velachery.
+// Contact details, email and map match the existing MINUS Velachery landing pages
+// (minusclinicvelachery.com). Treatments: non-invasive list from minusclinic.com/services/.
 
 export const CONTACT = {
-  phoneDisplay: '+91 94104 34567',
-  phoneHref: 'tel:+919410434567',
-  whatsapp: 'https://wa.me/919410434567',
-  email: 'info@minusclinic.com',
+  phoneDisplay: '+91 98437 34567',
+  phoneHref: 'tel:+919843734567',
+  whatsapp: 'https://wa.me/919843734567',
+  email: 'velachery@minusclinic.com',
   address:
-    'Anugraha, Ground Floor, #51/19, A Block, Uthamar Gandhi Salai, Nungambakkam, Chennai - 600 034',
+    'Ground Floor, No.30-30A, KG Towers, Velachery Bypass Rd, Devi Karumariamman Nagar Extension, Velachery, Chennai, Tamil Nadu 600042',
   mapEmbed:
-    'https://maps.google.com/maps?q=Minus%20Slimming%20Clinic%2C%20Uthamar%20Gandhi%20Salai%2C%20Nungambakkam%2C%20Chennai%20600034&t=m&z=16&output=embed&iwloc=near',
-  mapLink:
-    'https://www.google.com/maps/search/?api=1&query=Minus%20Slimming%20Clinic%20Uthamar%20Gandhi%20Salai%20Nungambakkam%20Chennai%20600034',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.893895051443!2d80.21379337620768!3d12.97863778210005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d4b8e10c01b%3A0x42635b2e08ebe0ac!2sMINUS%20SLIMMING%20CLINIC%20-%20Velachery!5e0!3m2!1sen!2sin!4v1774269239865!5m2!1sen!2sin',
+  mapLink: 'https://maps.app.goo.gl/3FGMBV3ts8wVWcwH7',
+}
+
+// Enquiries are emailed to velachery@minusclinic.com by the same endpoint the other
+// MINUS Velachery landing pages use.
+export const ENQUIRY = {
+  endpoint: 'https://minusclinicvelachery.com/api/email.php',
+  source: 'Minus Velachery - Slimming Clinic Landing Page',
 }
 
 export const SOCIAL = {
-  facebook: 'https://www.facebook.com/profile.php?id=61576192261868',
+  facebook: 'https://www.facebook.com/profile.php?id=61586135985822',
   youtube: 'https://www.youtube.com/@MinusClinicOfficial',
-  instagram:
-    'https://www.instagram.com/minusclinicnungambakkam?igsh=MWNjajl2dWNqcDdpag%3D%3D&utm_source=qr',
+  instagram: 'https://www.instagram.com/minusclinicvelachery/',
 }
 
 export const NAV = [
@@ -66,11 +73,12 @@ export const VALUES = [
   },
 ]
 
+// Velachery clinic interior
 export const AMBIENCE = [
-  asset('images/ambience-1.jpg'),
-  asset('images/ambience-2.jpg'),
-  asset('images/ambience-3.jpg'),
-  asset('images/ambience-4.jpg'),
+  asset('images/vel-clinic-1.png'),
+  asset('images/vel-clinic-2.png'),
+  asset('images/vel-clinic-3.png'),
+  asset('images/vel-clinic-4.png'),
 ]
 
 export const TRANSFORMATIONS = [
@@ -81,46 +89,77 @@ export const TRANSFORMATIONS = [
   asset('images/ba-5.jpg'),
 ]
 
+// Non-invasive procedures only (minusclinic.com/services/)
 export const TREATMENTS = [
   {
-    icon: 'Target',
-    title: 'Liposuction',
-    text: 'Targets stubborn fat for a sculpted shape.',
-    img: asset('images/t-liposuction.jpg'),
+    icon: 'Droplets',
+    title: 'Lymph Detoxify',
+    text: 'Gentle rhythmic therapy that clears fluid build-up, bloating and puffiness.',
+    img: asset('images/tv-lymph-detoxify.jpg'),
   },
   {
-    icon: 'Snowflake',
-    title: 'Coldplay Cryosphere 360°',
-    text: '360° cooling to tone and tighten fat.',
-    img: asset('images/t-cryosphere.jpg'),
+    icon: 'ScanFace',
+    title: 'JawDefine Contour',
+    text: 'Skin Fusion RF that tightens and sculpts a sharper jawline, without surgery.',
+    img: asset('images/tv-jawdefine-contour.jpg'),
   },
   {
-    icon: 'AudioWaveform',
-    title: 'AI Robotic Sonic Slim',
-    text: 'Advanced ultrasound tech for deep fat breakdown.',
-    img: asset('images/t-sonic-slim.jpg'),
+    icon: 'Ruler',
+    title: 'Lipo Contour',
+    text: 'Inch-loss body sculpting that melts fat, tones skin and boosts metabolism.',
+    img: asset('images/tv-lipo-contour.jpg'),
   },
   {
-    icon: 'Flame',
-    title: 'Therma Wrap',
-    text: 'Heat-based therapy to boost inch loss naturally.',
-    img: asset('images/t-therma-wrap.jpg'),
+    icon: 'Sparkles',
+    title: 'Slim Smart',
+    text: 'Therma Wraps, Lymph Detoxify and thermo packs to detox, sculpt and energise.',
+    img: asset('images/tv-slim-smart.jpg'),
   },
   {
     icon: 'Activity',
     title: 'V-Fit Contour',
-    text: 'Firm, tone, and define your body curves.',
-    img: asset('images/t-vfit.jpg'),
+    text: 'Electrical muscle stimulation that firms and defines, with no gym hours.',
+    img: asset('images/tv-vfit-contour.jpg'),
   },
   {
-    icon: 'ScanFace',
-    title: 'Double Chin Reduction',
-    text: 'Gentle contouring to refine your jawline.',
-    img: asset('images/t-double-chin.jpg'),
+    icon: 'Radio',
+    title: 'Skin Fusion RF Sculpting',
+    text: 'Radiofrequency skin tightening and contouring for firmer, smoother skin.',
+    img: asset('images/tv-skin-fusion-rf.jpg'),
+  },
+  {
+    icon: 'AudioWaveform',
+    title: 'AI Robotic Sonic Slim',
+    text: 'Low-frequency ultrasound that breaks down stubborn fat, with no needles.',
+    img: asset('images/tv-sonic-slim.jpg'),
+  },
+  {
+    icon: 'Zap',
+    title: 'CryoFlash',
+    text: 'Extreme-cold cryotherapy for rapid fat loss, skin tightening and recovery.',
+    img: asset('images/tv-cryoflash.jpg'),
+  },
+  {
+    icon: 'ThermometerSnowflake',
+    title: 'CryoMax Sculpting',
+    text: '10D MaxLipo with cryotherapy for faster inch loss in fewer sessions.',
+    img: asset('images/tv-cryomax.jpg'),
+  },
+  {
+    icon: 'Snowflake',
+    title: 'Coldplay-CryoSphere 360°',
+    text: 'Freezes fat, tightens skin and boosts metabolism in minutes.',
+    img: asset('images/tv-cryosphere.jpg'),
+  },
+  {
+    icon: 'Gem',
+    title: 'CryoSculpt',
+    text: 'Precise fat-freezing for stubborn areas that resist diet and exercise.',
+    img: asset('images/tv-cryosculpt.jpg'),
   },
 ]
 
-export const VIDEOS = ['2NdhZI-BVAA', '2Uw_ty23GoU', 'Q0SUI48l4nk', 'zO8i3bXsjG4']
+export const VIDEOS = ['H4vOFv-tXPA', 'Kb8A11jm8iM', 'zO8i3bXsjG4', '8ncPx0UVtVQ']
 
 export const TESTIMONIALS = [
   {
@@ -172,8 +211,8 @@ export const FAQS = [
     a: 'That depends on how you care for yourself afterward. Our goal isn’t just to help you slim down — it’s to teach you how to maintain it. With a little guidance and smart habits, you can enjoy your results long-term.',
   },
   {
-    q: 'Is MINUS a slimming clinic near me in Nungambakkam?',
-    a: 'Yes — we’re located right in Nungambakkam, Chennai, so if you’ve been searching for a slimming clinic near you, we’re a short drive away. Most of our clients are from the surrounding areas and prefer visiting us for the personal, in-person guidance our treatments need.',
+    q: 'Is MINUS a slimming clinic near me in Velachery?',
+    a: 'Yes — we’re located right in Velachery, Chennai, so if you’ve been searching for a slimming clinic near you, we’re a short drive away. Most of our clients are from the surrounding areas and prefer visiting us for the personal, in-person guidance our treatments need.',
   },
   {
     q: 'What makes MINUS different from other fat loss clinics?',

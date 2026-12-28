@@ -1,4 +1,4 @@
-# MINUS Slimming Clinic, Nungambakkam: Landing Page
+# MINUS Slimming Clinic, Velachery: Landing Page
 
 React + Vite landing page. Icons: lucide-react. Font: Public Sans.
 
