@@ -192,14 +192,14 @@ function LeadForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: values.name.trim(),
-          email: '',
+          email: 'Not provided', // email.php rejects an empty email; this form doesn't ask for one
           phone: `+91 ${digits}`,
           message: `Service: ${values.service}`,
           source: ENQUIRY.source,
         }),
       })
       const text = await res.text()
-      if (!res.ok) throw new Error(String(res.status))
+      if (!res.ok) throw new Error(String(res.status)) // 400 bad JSON, 422 missing field
       try {
         const data = JSON.parse(text)
         if (data && (data.success === false || data.status === 'error')) throw new Error('rejected')
