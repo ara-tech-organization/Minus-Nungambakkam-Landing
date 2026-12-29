@@ -3384,3 +3384,11 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .form-card.form-flash { animation: none; outline: 3px solid #275784; outline-offset: 4px; }
 }
+
+/* Desktop: the header shrinks to 70px once scrolled, so land the hero form
+   right under the compact header (a clearly visible glide from the top). */
+@media (min-width: 1024px) {
+  .form-card {
+    scroll-margin-top: 82px;
+  }
+}

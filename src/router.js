@@ -42,8 +42,8 @@ function smoothScrollTo(targetY, done) {
     done?.()
     return
   }
-  // 450ms for short hops up to 1100ms for long ones
-  const duration = Math.min(1100, Math.max(450, Math.abs(dist) * 0.35))
+  // 700ms for short hops up to 1100ms for long ones
+  const duration = Math.min(1100, Math.max(700, Math.abs(dist) * 0.35))
   const t0 = performance.now()
 
   // The visitor scrolling by hand takes over
