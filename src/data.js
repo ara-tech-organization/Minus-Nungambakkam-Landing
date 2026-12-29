@@ -73,12 +73,12 @@ export const VALUES = [
   },
 ]
 
-// Velachery clinic interior
+// Velachery clinic: storefront first (large tile), then interiors
 export const AMBIENCE = [
+  asset('images/vel-front.png'),
   asset('images/vel-clinic-1.png'),
   asset('images/vel-clinic-2.png'),
   asset('images/vel-clinic-3.png'),
-  asset('images/vel-clinic-4.png'),
 ]
 
 export const TRANSFORMATIONS = [

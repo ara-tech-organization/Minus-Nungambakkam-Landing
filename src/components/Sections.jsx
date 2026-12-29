@@ -139,7 +139,7 @@ export function About() {
           {AMBIENCE.map((src, i) => (
             <Reveal key={src} delay={i * 100} variant="zoom" className={`amb amb-${i + 1}`}>
               <button onClick={() => setLb(i)} aria-label={`View clinic ambience photo ${i + 1}`}>
-                <img src={src} alt="MINUS clinic ambience" loading="lazy" />
+                <img src={src} alt={i === 0 ? 'MINUS Slimming Clinic Velachery storefront' : 'Inside MINUS Slimming Clinic Velachery'} loading="lazy" />
                 <span className="amb-overlay">
                   <Expand size={20} />
                 </span>
