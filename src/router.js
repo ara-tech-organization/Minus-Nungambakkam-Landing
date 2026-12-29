@@ -25,12 +25,60 @@ export function sectionFromPath(pathname = window.location.pathname) {
   return SECTION_IDS.includes(id) ? id : id === '' ? 'home' : null
 }
 
+/* Eased smooth scroll driven by requestAnimationFrame: same feel in every
+   browser, no mid-way stutter, and it can tell us when it has arrived. */
+let scrollAnim = 0
+const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+
+function smoothScrollTo(targetY, done) {
+  cancelAnimationFrame(scrollAnim)
+  const startY = window.scrollY
+  const maxY = document.documentElement.scrollHeight - window.innerHeight
+  const endY = Math.max(0, Math.min(targetY, maxY))
+  const dist = endY - startY
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (Math.abs(dist) < 2 || reduced) {
+    window.scrollTo({ top: endY, behavior: 'instant' })
+    done?.()
+    return
+  }
+  // 450ms for short hops up to 1100ms for long ones
+  const duration = Math.min(1100, Math.max(450, Math.abs(dist) * 0.35))
+  const t0 = performance.now()
+
+  // The visitor scrolling by hand takes over
+  const stop = () => {
+    cancelAnimationFrame(scrollAnim)
+    window.removeEventListener('wheel', stop)
+    window.removeEventListener('touchstart', stop)
+  }
+  window.addEventListener('wheel', stop, { passive: true })
+  window.addEventListener('touchstart', stop, { passive: true })
+
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / duration)
+    window.scrollTo({ top: startY + dist * easeInOutCubic(t), behavior: 'instant' })
+    if (t < 1) scrollAnim = requestAnimationFrame(step)
+    else {
+      stop()
+      done?.()
+    }
+  }
+  scrollAnim = requestAnimationFrame(step)
+}
+
 export function scrollToSection(id, behavior = 'smooth') {
-  if (id === 'home') return window.scrollTo({ top: 0, behavior })
-  const el = document.getElementById(id)
-  if (el) el.scrollIntoView({ behavior, block: 'start' })
-  // Let the form show it was reached (glow + focus), even when it barely scrolls
-  if (id === 'form') window.dispatchEvent(new Event('form:reached'))
+  const el = id === 'home' ? null : document.getElementById(id)
+  if (id !== 'home' && !el) return
+  const offset = el ? parseFloat(getComputedStyle(el).scrollMarginTop) || 0 : 0
+  const y = el ? el.getBoundingClientRect().top + window.scrollY - offset : 0
+  // Let the form show it was reached (glow + focus), once the scroll has finished
+  const done = id === 'form' ? () => window.dispatchEvent(new Event('form:reached')) : undefined
+  if (behavior === 'smooth') smoothScrollTo(y, done)
+  else {
+    window.scrollTo({ top: y, behavior: 'instant' })
+    done?.()
+  }
 }
 
 export function navigate(id) {
