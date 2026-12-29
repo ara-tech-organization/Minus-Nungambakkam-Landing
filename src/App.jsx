@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Booking, Header, Hero } from './components/Hero'
+import { Header, Hero } from './components/Hero'
 import { installRouter } from './router'
 import {
   About,
@@ -43,7 +43,6 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <Booking />
         <Ticker />
         <About />
         <Transformations />

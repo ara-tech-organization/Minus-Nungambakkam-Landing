@@ -1,12 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
-  BadgeCheck,
   ChevronLeft,
-  ClipboardList,
-  MapPin,
-  PhoneCall,
-  Sparkles,
   ChevronRight,
   CircleCheck,
   Menu,
@@ -20,7 +15,7 @@ import {
 } from 'lucide-react'
 import { asset, to } from '../router'
 import { CONTACT, ENQUIRY, FORM_SERVICES, HERO_SLIDES, NAV } from '../data'
-import { BrandIcon, Reveal, SectionHead } from './ui'
+import { BrandIcon } from './ui'
 import { Dropdown } from './Dropdown'
 
 export function Header() {
@@ -372,86 +367,14 @@ export function Hero() {
           <p className="hero-text hero-in" style={{ '--d': '300ms' }}>
             At MINUS, we redefine body transformation by combining cutting-edge technology with personalized care.
           </p>
-          <div className="hero-actions hero-in" style={{ '--d': '380ms' }}>
-            <a href={to('form')} className="btn btn-light btn-lg">
-              Book Your Consultation <ArrowRight size={18} />
-            </a>
-            <a href={CONTACT.phoneHref} className="btn btn-ghost-light btn-lg">
-              <Phone size={18} /> {CONTACT.phoneDisplay}
-            </a>
+          <div className="hero-slider-wrap hero-in" style={{ '--d': '400ms' }}>
+            <HeroSlider />
           </div>
-          <ul className="hero-points hero-in" style={{ '--d': '460ms' }}>
-            {HERO_POINTS.map(({ icon: Icon, label }) => (
-              <li key={label}>
-                <Icon size={16} /> {label}
-              </li>
-            ))}
-          </ul>
         </div>
 
-        <div className="hero-slider-wrap hero-in" style={{ '--d': '420ms' }}>
-          <HeroSlider />
-        </div>
-      </div>
-    </section>
-  )
-}
-
-const HERO_POINTS = [
-  { icon: Sparkles, label: 'Non-invasive treatments' },
-  { icon: BadgeCheck, label: 'Certified experts' },
-  { icon: ShieldCheck, label: 'Personalised plans' },
-]
-
-const BOOKING_STEPS = [
-  { icon: ClipboardList, title: 'Share your details', text: 'Fill in the form with your name, mobile number and the treatment you are interested in.' },
-  { icon: PhoneCall, title: 'Get a call back', text: 'Our slimming expert calls you to understand your goals and answer your questions.' },
-  { icon: MapPin, title: 'Visit MINUS Velachery', text: 'Come in for your body analysis and a treatment plan built around you.' },
-]
-
-/* Consultation form, in its own section just below the hero */
-export function Booking() {
-  return (
-    <section id="book" className="section section-soft booking">
-      <div className="container booking-grid">
-        <div className="booking-copy">
-          <SectionHead
-            align="left"
-            eyebrow="MINUS Clinic Velachery"
-            title={
-              <>
-                Book Your Consultation <span className="muted">in three simple steps</span>
-              </>
-            }
-            text="Tell us a little about yourself and our team will help you choose the right non-invasive treatment for your body and goals."
-          />
-          <ol className="booking-steps">
-            {BOOKING_STEPS.map(({ icon: Icon, title, text }, i) => (
-              <Reveal as="li" key={title} delay={120 + i * 90} className="booking-step">
-                <span className="booking-step-icon">
-                  <Icon size={20} />
-                </span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-          <Reveal delay={420} className="booking-contact">
-            <span>Prefer to talk now?</span>
-            <a href={CONTACT.phoneHref}>
-              <Phone size={16} /> {CONTACT.phoneDisplay}
-            </a>
-            <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer">
-              <BrandIcon name="whatsapp" size={16} /> WhatsApp
-            </a>
-          </Reveal>
-        </div>
-
-        <Reveal variant="up" delay={150} className="booking-form">
+        <div className="hero-side hero-in" style={{ '--d': '450ms' }}>
           <LeadForm />
-        </Reveal>
+        </div>
       </div>
     </section>
   )
