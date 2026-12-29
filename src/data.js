@@ -216,7 +216,7 @@ export const FAQS = [
   },
   {
     q: 'What makes MINUS different from other fat loss clinics?',
-    a: 'Unlike clinics that push the same package to everyone, we treat every body differently. Our team studies your body composition first, then recommends a combination of treatments — like Liposuction, Cryosphere 360°, or AI Robotic Sonic Slim — based on what will actually work for you, not a one-size-fits-all fat loss plan.',
+    a: 'Unlike clinics that push the same package to everyone, we treat every body differently. Our team studies your body composition first, then recommends a combination of treatments — like Lipo Contour, Coldplay-CryoSphere 360°, or AI Robotic Sonic Slim — based on what will actually work for you, not a one-size-fits-all fat loss plan.',
   },
   {
     q: 'What kind of weight loss treatment do you offer in Chennai?',
@@ -228,6 +228,6 @@ export const FAQS = [
   },
   {
     q: 'Is this weight loss clinic suitable for stubborn fat areas like the tummy or double chin?',
-    a: 'Yes, this is actually one of the areas we specialize in. Treatments like Therma Wrap and our Double Chin Reduction program are built specifically for stubborn, hard-to-shift areas that don’t respond well to diet and exercise alone.',
+    a: 'Yes, this is actually one of the areas we specialize in. Treatments like CryoSculpt and JawDefine Contour are built specifically for stubborn, hard-to-shift areas that don’t respond well to diet and exercise alone.',
   },
 ]
