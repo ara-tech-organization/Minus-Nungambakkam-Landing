@@ -29,6 +29,8 @@ export function scrollToSection(id, behavior = 'smooth') {
   if (id === 'home') return window.scrollTo({ top: 0, behavior })
   const el = document.getElementById(id)
   if (el) el.scrollIntoView({ behavior, block: 'start' })
+  // Let the form show it was reached (glow + focus), even when it barely scrolls
+  if (id === 'form') window.dispatchEvent(new Event('form:reached'))
 }
 
 export function navigate(id) {

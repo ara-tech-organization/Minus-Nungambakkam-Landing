@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
   ChevronLeft,
@@ -165,6 +165,30 @@ function LeadForm() {
   const [sending, setSending] = useState(false)
   const [sendError, setSendError] = useState('')
   const [trap, setTrap] = useState('') // honeypot: real visitors never fill this in
+  const [flash, setFlash] = useState(false)
+  const nameRef = useRef(null)
+
+  // "Book Your Consultation" anywhere: highlight the form and put the cursor in Name
+  useEffect(() => {
+    let t1, t2
+    const onReached = () => {
+      clearTimeout(t1)
+      clearTimeout(t2)
+      setFlash(false)
+      t1 = setTimeout(() => {
+        setFlash(true)
+        // Desktop only: on phones focusing would pop up the keyboard
+        if (window.matchMedia('(pointer: fine)').matches) nameRef.current?.focus({ preventScroll: true })
+        t2 = setTimeout(() => setFlash(false), 1800)
+      }, 450)
+    }
+    window.addEventListener('form:reached', onReached)
+    return () => {
+      clearTimeout(t1)
+      clearTimeout(t2)
+      window.removeEventListener('form:reached', onReached)
+    }
+  }, [])
 
   const set = (k) => (e) => {
     setValues({ ...values, [k]: e.target.value })
@@ -224,7 +248,7 @@ function LeadForm() {
   )
 
   return (
-    <div className="form-card" id="form">
+    <div className={`form-card${flash ? ' form-flash' : ''}`} id="form">
       <div className="form-glow" aria-hidden />
       {sent ? (
         <div className="form-success">
@@ -252,7 +276,7 @@ function LeadForm() {
             <span className="field-label">First Name</span>
             <span className="field-box">
               <User size={18} />
-              <input value={values.name} onChange={set('name')} placeholder="Your first name" autoComplete="given-name" />
+              <input ref={nameRef} value={values.name} onChange={set('name')} placeholder="Your first name" autoComplete="given-name" />
             </span>
             {errors.name && <span className="field-error">{errors.name}</span>}
           </label>
