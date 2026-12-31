@@ -24,7 +24,7 @@
   --shadow: 0 10px 30px -12px rgba(10, 10, 11, 0.18);
   --shadow-lg: 0 30px 60px -20px rgba(10, 10, 11, 0.35);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-h: 84px;
+  --header-h: 100px;
 
   font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--ink);
@@ -305,7 +305,7 @@ p {
 }
 
 .logo img {
-  height: 64px;
+  height: 74px;
   width: auto;
   margin-left: -10px;
   transition: height 0.4s var(--ease);
